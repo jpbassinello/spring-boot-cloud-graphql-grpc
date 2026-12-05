@@ -14,9 +14,14 @@ public class LoggedUserLoader {
   private final LoadUserPort loadUserPort;
 
   public User load() {
-    var jwt = (Jwt) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-
-    var email = (String) jwt.getClaims().get("preferred_username");
+    var authentication = SecurityContextHolder.getContext().getAuthentication();
+    if (authentication == null || !(authentication.getPrincipal() instanceof Jwt jwt)) {
+      return null;
+    }
+    var email = jwt.getClaimAsString("preferred_username");
+    if (email == null) {
+      return null;
+    }
     return loadUserPort.loadUserByEmail(email)
         .orElse(null);
   }

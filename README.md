@@ -3,8 +3,8 @@
 > A production-ready, enterprise-grade microservices platform built with Spring Boot, gRPC, and GraphQL
 
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://openjdk.java.net/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.1-brightgreen.svg)](https://spring.io/projects/spring-boot)
-[![Spring gRPC](https://img.shields.io/badge/Spring%20gRPC-1.1.1-blue.svg)](https://docs.spring.io/spring-grpc/reference/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Spring gRPC](https://img.shields.io/badge/Spring%20gRPC-1.1.2-blue.svg)](https://docs.spring.io/spring-grpc/reference/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 ## Table of Contents
@@ -44,7 +44,7 @@ different approaches for the project. Feel free to contribute to sbcgg.
 ## Overview
 
 SBCGG (Spring Boot Cloud GraphQL gRPC) is a modern, cloud-native microservices platform that demonstrates
-enterprise-grade architecture patterns and best practices. Built with **Spring Boot 4.1.1** and **Spring Cloud 2025.1.3
+enterprise-grade architecture patterns and best practices. Built with **Spring Boot 4.2.0** and **Spring Cloud 2026.0.0
 **, it provides a scalable, resilient foundation for distributed systems.
 
 ### Cloud Agnostic
@@ -157,31 +157,31 @@ principles:
 
 ### Core Framework
 
-- [Spring Boot](https://spring.io/projects/spring-boot) 4.1.1 - Application framework
-- [Spring Cloud](https://spring.io/projects/spring-cloud) 2025.1.3 - Microservices toolkit
-- [Spring Security](https://spring.io/projects/spring-security) 7.1.1 - Security framework
+- [Spring Boot](https://spring.io/projects/spring-boot) 4.2.0 - Application framework
+- [Spring Cloud](https://spring.io/projects/spring-cloud) 2026.0.0 - Microservices toolkit
+- [Spring Security](https://spring.io/projects/spring-security) 7.2.0 - Security framework
 - [Java](https://openjdk.java.net/) 25 (LTS) - Programming language
 
 ### Communication & Infrastructure
 
-- [Spring gRPC](https://docs.spring.io/spring-grpc/reference/) 1.1.1 - High-performance RPC framework
+- [Spring gRPC](https://docs.spring.io/spring-grpc/reference/) 1.1.2 - High-performance RPC framework
 - [Protocol Buffers](https://developers.google.com/protocol-buffers) 4.33.4 - Serialization format
 - [GraphQL Java](https://www.graphql-java.com/) - GraphQL implementation
 - [Spring Cloud Consul](https://docs.spring.io/spring-cloud-consul/reference/) - Service discovery and configuration
-- [HashiCorp Consul](https://www.consul.io/) 1.22.7 - Service mesh, discovery, and configuration
+- [HashiCorp Consul](https://www.consul.io/) 2.1.1 - Service mesh, discovery, and configuration
 
 ### Data & Persistence
 
 - [Spring Data JPA](https://spring.io/projects/spring-data-jpa) - Data access layer
-- [PostgreSQL](https://www.postgresql.org/) 18.6 - Relational database
+- [PostgreSQL](https://www.postgresql.org/) 19.0 - Relational database
 - [HikariCP](https://github.com/brettwooldridge/HikariCP) - JDBC connection pool
 - [Flyway](https://flywaydb.org/) - Database migration tool
-- [Redis](https://redis.io/) 8.10.1 - Distributed cache
+- [Redis](https://redis.io/) 8.12.1 - Distributed cache
 
 ### Observability & Monitoring
 
-- [OpenTelemetry](https://opentelemetry.io/) 2.28.1 - Distributed tracing and logging
-- [Grafana LGTM Stack](https://grafana.com/docs/opentelemetry/docker-lgtm/) 0.33.0 - Loki (logs), Grafana (
+- [OpenTelemetry](https://opentelemetry.io/) 2.34.0 - Distributed tracing and logging
+- [Grafana LGTM Stack](https://grafana.com/docs/opentelemetry/docker-lgtm/) 0.42.0 - Loki (logs), Grafana (
   visualization), Tempo (traces), Mimir (metrics)
 - [Micrometer](https://micrometer.io/) - Application metrics
 - [Spring Boot Actuator](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html) -
@@ -189,7 +189,7 @@ principles:
 
 ### Security & Authentication
 
-- [Keycloak](https://www.keycloak.org/) 26.7.3 - Identity and access management
+- [Keycloak](https://www.keycloak.org/) 26.8.2 - Identity and access management
 
 ### Developer Tools
 
@@ -219,9 +219,9 @@ principles:
 Before you begin, ensure you have the following installed:
 
 - **Java 25 (LTS)** - [Download](https://adoptium.net/)
-- **Gradle 9.2.1** (wrapper included in the project)
+- **Gradle 9.9.3** (wrapper included in the project)
 - **Docker & Docker Compose** (optional, for running dependencies)
-- **PostgreSQL 18+** (if not using Docker)
+- **PostgreSQL 19+** (if not using Docker)
 - **Redis 8+** (if not using Docker)
 
 ### Building the Project
@@ -527,7 +527,7 @@ class MyServiceIT extends BaseServiceIT {
 ### Code Style
 
 - **Checkstyle**: Enforces Google Java Style Guide
-- **SpotBugs**: Identifies potential bugs (currently disabled for Java 25)
+- **SpotBugs**: Identifies potential bugs
 - **Lombok**: Reduces boilerplate code
 - **MapStruct**: Type-safe bean mapping
 

@@ -83,7 +83,7 @@ Record each coordinate + current version + owning module file. Treat these as pa
 ### Docker Images
 
 Read image tags from:
-- `infrastructure/docker/compose/shared/docker-compose.yml` (postgres, keycloak, redis, minio, mc)
+- `infrastructure/docker/compose/shared/docker-compose.yml` (postgres, keycloak, redis; minio is unpinned `:latest`)
 - `infrastructure/docker/compose/dev/docker-compose.yml` (consul, lgtm)
 - `infrastructure/docker/compose/prod/docker-compose.yml` (traefik, postgres, keycloak, redis,
   consul, lgtm) — **standalone: it does NOT `include:` `shared/`**, so it redefines every
@@ -184,11 +184,13 @@ For Docker Hub images, search for latest stable tags:
 
 **Alpine tag strategy**: For `postgres` and `redis`, find the latest stable version and pair with the latest Alpine suffix. Pattern: `<version>-alpine<alpine-version>`. The two do not track the same Alpine: verify the exact tag exists rather than assuming (redis has had no `alpine3.24` build while postgres did).
 
-**MinIO is on quay.io, not Docker Hub.** `docker pull minio/minio` is denied; the images live at
-`quay.io/minio/{minio,mc}` under the same `RELEASE.*` tags. Testcontainers' MinIO module still
-expects the Docker Hub name, so `MinioContainer` has to declare the quay coordinates with
-`.asCompatibleSubstituteFor("minio/minio")` — without it the container refuses to start with
-"is a compatible substitute for". Verify a tag really resolves with
+**MinIO stopped publishing community images.** The old `quay.io/minio/{minio,mc}` and Docker Hub
+`minio/minio` tags no longer resolve, so compose (`minio` and `minio-init`) and `MinioContainer` use
+`cgr.dev/chainguard/minio:latest`. Chainguard's free tier serves only `:latest`, so there is no tag
+to bump. `minio-init` reuses the server image because `cgr.dev/chainguard/minio-client` has no
+shell. Testcontainers' MinIO module still expects the Docker Hub name, so `MinioContainer` keeps
+`.asCompatibleSubstituteFor("minio/minio")`. Without it the container refuses to start with
+"is a compatible substitute for". Verify any image really resolves with
 `docker manifest inspect <image>` before committing it.
 
 **Important**: The Keycloak Docker image version and the Keycloak Java client library version are INDEPENDENT. Update them separately.
@@ -279,7 +281,7 @@ EOL artifacts with no newer release (e.g. `javax.annotation-api`).
 ### Step 3: Docker Compose files (if scope includes `docker` or `all`)
 
 Update image tags in:
-- `infrastructure/docker/compose/shared/docker-compose.yml` (postgres, keycloak, redis, minio, mc)
+- `infrastructure/docker/compose/shared/docker-compose.yml` (postgres, keycloak, redis; minio is unpinned `:latest`)
 - `infrastructure/docker/compose/dev/docker-compose.yml` (consul, lgtm)
 - `infrastructure/docker/compose/prod/docker-compose.yml` (traefik + every infrastructure image
   again — standalone file, keep in lockstep with `shared/` and `dev/`)

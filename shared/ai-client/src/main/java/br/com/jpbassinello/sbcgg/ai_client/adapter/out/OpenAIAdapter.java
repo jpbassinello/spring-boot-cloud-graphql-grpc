@@ -187,9 +187,8 @@ class OpenAIAdapter implements LLMPort {
 
   /** OpenAI's {@code Retry-After} on a 429, in millis — {@code -1} when absent or unparseable. */
   private static long retryAfterMillis(HttpClientErrorException.TooManyRequests e) {
-    var retryAfter = e.getResponseHeaders() == null
-        ? null
-        : e.getResponseHeaders().getFirst(HttpHeaders.RETRY_AFTER);
+    var headers = e.getResponseHeaders();
+    var retryAfter = headers == null ? null : headers.getFirst(HttpHeaders.RETRY_AFTER);
     if (retryAfter == null) {
       return -1;
     }

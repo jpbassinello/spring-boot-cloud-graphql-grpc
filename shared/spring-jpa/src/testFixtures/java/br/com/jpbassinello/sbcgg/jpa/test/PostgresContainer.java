@@ -8,7 +8,7 @@ public interface PostgresContainer {
 
   @Container
   @ServiceConnection
-  PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:18.6-alpine3.24")
+  PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:19.0-alpine3.24")
       .withDatabaseName("test")
       .withUsername("postgres")
       .withPassword("postgres");

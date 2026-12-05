@@ -44,7 +44,7 @@ subprojects {
         // together with the protoc-gen-grpc-java that generates our stubs.
         implementation(platform("io.grpc:grpc-bom:${rootProject.libs.versions.protoc.grpc.get()}"))
         implementation(platform("org.testcontainers:testcontainers-bom:${rootProject.libs.versions.testcontainers.get()}"))
-        implementation("com.github.spotbugs:spotbugs-annotations:4.10.4")
+        implementation("com.github.spotbugs:spotbugs-annotations:4.10.5")
 
         annotationProcessor("org.mapstruct:mapstruct-processor:${rootProject.libs.versions.mapstruct.get()}")
         annotationProcessor("no.entur.mapstruct.spi:protobuf-spi-impl:${rootProject.libs.versions.spi.protobuf.mapstruct.get()}")
@@ -80,7 +80,7 @@ subprojects {
     }
 
     checkstyle {
-        toolVersion = "14.1.0"
+        toolVersion = "14.5.0"
         configFile = rootProject.file("config/checkstyle/checkstyle.xml")
     }
 

@@ -17,12 +17,13 @@ public final class MinioContainer {
   public static final String ACCESS_KEY = "test-access-key";
   public static final String SECRET_KEY = "test-secret-key";
 
-  // MinIO's images are published to quay.io, not Docker Hub (`docker pull minio/minio` is
-  // denied). Testcontainers' MinIO module still expects the Docker Hub name, so the quay
-  // coordinates have to be declared as a compatible substitute or the container refuses to
-  // start. Keep this tag in step with infrastructure/docker/compose/shared/docker-compose.yml.
+  // MinIO stopped publishing community images (the quay.io/minio and Docker Hub tags no longer
+  // resolve), so this uses Chainguard's build, whose free tier serves only :latest.
+  // Testcontainers' MinIO module still expects the Docker Hub name, so the image has to be
+  // declared as a compatible substitute or the container refuses to start. Keep this image in
+  // step with infrastructure/docker/compose/shared/docker-compose.yml.
   private static final DockerImageName IMAGE =
-      DockerImageName.parse("quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z")
+      DockerImageName.parse("cgr.dev/chainguard/minio:latest")
           .asCompatibleSubstituteFor("minio/minio");
 
   public static final MinIOContainer INSTANCE =

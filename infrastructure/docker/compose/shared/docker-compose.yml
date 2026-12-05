@@ -4,7 +4,7 @@ services:
 
   # the core database engine
   postgres:
-    image: postgres:18.6-alpine3.24
+    image: postgres:19.0-alpine3.24
     container_name: sbcgg-postgres
     restart: unless-stopped
     healthcheck:
@@ -30,7 +30,7 @@ services:
 
   # Identity and Access Management
   keycloak:
-    image: quay.io/keycloak/keycloak:26.7.3
+    image: quay.io/keycloak/keycloak:26.8.2
     container_name: sbcgg-keycloak
     restart: unless-stopped
     ports:
@@ -78,7 +78,7 @@ services:
 
   # shared cache, rate limiting, pub/sub, ...
   redis:
-    image: redis:8.10.1-alpine3.23
+    image: redis:8.12.1-alpine3.23
     command: redis-server --requirepass redis --loglevel warning
     container_name: sbcgg-redis
     restart: unless-stopped
@@ -98,8 +98,11 @@ services:
           memory: 64M
 
   # S3-compatible object storage for shared/spring-storage (mirrors a managed S3/R2 bucket in prod)
+  # MinIO stopped publishing community images (the quay.io/minio and Docker Hub tags no longer
+  # resolve), so this uses Chainguard's build. Its free tier serves only :latest, so the tag
+  # cannot be pinned. Keep in step with shared/spring-storage's MinioContainer.
   minio:
-    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    image: cgr.dev/chainguard/minio:latest
     command: server /data --console-address ":9001"
     container_name: sbcgg-minio
     restart: unless-stopped
@@ -124,9 +127,10 @@ services:
         reservations:
           memory: 128M
 
-  # Creates the default bucket once minio is healthy
+  # Creates the default bucket once minio is healthy. Reuses the server image because it ships
+  # both `sh` and `mc`; cgr.dev/chainguard/minio-client has no shell for the entrypoint below.
   minio-init:
-    image: quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z
+    image: cgr.dev/chainguard/minio:latest
     container_name: sbcgg-minio-init
     depends_on:
       minio:
