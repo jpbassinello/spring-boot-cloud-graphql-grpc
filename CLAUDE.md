@@ -38,7 +38,7 @@ cd ui && pnpm dev                        # Frontend dev server
 - **Java 25 (LTS)** - Required
 - **Gradle 9.7.1** - Wrapper included
 - **Docker & Docker Compose** - For infrastructure services
-- **Node 22+ and pnpm** - For the `ui/` frontend only
+- **Node 22.18+ and pnpm** - For the `ui/` frontend only (GraphQL Codegen 8 requires Node >= 22.18)
 
 ## Project Structure
 

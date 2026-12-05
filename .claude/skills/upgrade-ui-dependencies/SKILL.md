@@ -35,8 +35,8 @@ All commands run from the `ui/` directory.
 Read `ui/package.json` `dependencies` and `devDependencies`. Note the installed toolchain:
 
 ```bash
-node -v          # currently Node 22.x; there is no .nvmrc — Netlify uses its default
-pnpm -v          # currently pnpm 10.x
+node -v          # currently Node 22.x (>= 22.18 required by GraphQL Codegen 8); no .nvmrc — Netlify uses its default
+pnpm -v          # currently pnpm 11.x
 ```
 
 List what is behind:
